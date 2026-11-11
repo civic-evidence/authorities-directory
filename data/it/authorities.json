@@ -25304,30 +25304,6 @@
   }
  },
  {
-  "id": "IT-indicepa-c_b364",
-  "country": "IT",
-  "name": "Comune di Rifiano",
-  "role": "municipality",
-  "lau": [
-   "021073"
-  ],
-  "contacts": [
-   {
-    "channel": "pec",
-    "address": "kuens.caines@legalmail.it"
-   },
-   {
-    "channel": "email",
-    "address": "info@comune.caines.bz.it"
-   }
-  ],
-  "source": {
-   "id": "it-indicepa",
-   "recordId": "c_b364",
-   "retrievedAt": "2026-11-11"
-  }
- },
- {
   "id": "IT-indicepa-c_b365",
   "country": "IT",
   "name": "Comune di Caino",

@@ -145,7 +145,7 @@ def build_municipalities(comuni, retrieved):
     wb = openpyxl.load_workbook(RAW / "ipa_enti.xlsx", read_only=True)
     rows = wb.active.iter_rows(values_only=True)
     head = next(rows)
-    records, unmatched = [], []
+    records, unmatched, seen = [], [], {}
     for row in rows:
         d = dict(zip(head, row))
         name = (d.get("Denominazione_ente") or "").strip()
@@ -156,6 +156,16 @@ def build_municipalities(comuni, retrieved):
             unmatched.append(f"{name} (cadastral code {cadastral or 'missing'})")
             continue
         istat = comuni[cadastral]
+        ipa_code = (d.get("Codice_IPA") or "").strip()
+        if cadastral in seen:
+            # Two IndicePA bodies on the same cadastral code: keep the one whose IPA code is c_<code>
+            keep_new = ipa_code.lower() == "c_" + cadastral.lower()
+            other = seen[cadastral]
+            unmatched.append(f"IndicePA {ipa_code} ({name}) and {other['source']['recordId']} share cadastral code {cadastral}; kept "
+                             + (ipa_code if keep_new else other['source']['recordId']))
+            if not keep_new:
+                continue
+            records.remove(other)
         pec, other = mails([(d.get(f"Mail{i}"), d.get(f"Tipo_Mail{i}")) for i in range(1, 6)])
         records.append({
             "id": f"IT-indicepa-{d['Codice_IPA']}",
@@ -167,6 +177,7 @@ def build_municipalities(comuni, retrieved):
             "source": {"id": "it-indicepa", "recordId": d["Codice_IPA"], "retrievedAt": retrieved},
             "_province": istat["sigla"],
         })
+        seen[cadastral] = records[-1]
     return records, unmatched
 
 
@@ -264,19 +275,20 @@ def write_outputs(munis, heritage, unmatched, review, retrieved):
             for s in r["_provinces"]:
                 w.writerow([r["name"], "sovrintendenza", s, pec, email, r["id"]])
 
-    no_pec = [r["name"] for r in munis if not any(c["channel"] == "pec" for c in r["contacts"])]
+    no_pec = [r["name"] for r in munis + heritage if not any(c["channel"] == "pec" for c in r["contacts"])]
     lines = [
         "# Build report (Italy)", "",
         f"Sources retrieved on {retrieved}: IndicePA (AgID, CC BY 4.0), Istat list of municipalities (CC BY 4.0).", "",
         "| Item | Count |", "|---|---|",
         f"| Municipalities | {len(munis)} |",
-        f"| Municipalities with PEC | {len(munis) - len(no_pec)} |",
+        f"| Municipalities with PEC | {sum(1 for r in munis if any(c['channel'] == 'pec' for c in r['contacts']))} |",
         f"| Municipalities with ordinary email | {sum(1 for r in munis if any(c['channel'] == 'email' for c in r['contacts']))} |",
         f"| Soprintendenze (archeologia, belle arti e paesaggio) | {len(heritage)} |",
-        f"| IndicePA municipalities not matched to an Istat code | {len(unmatched)} |", "",
+        f"| Soprintendenze with PEC | {sum(1 for r in heritage if any(c['channel'] == 'pec' for c in r['contacts']))} |",
+        f"| IndicePA municipalities not matched or duplicated | {len(unmatched)} |", "",
         "## To review", "",
     ]
-    lines += [f"- {x}" for x in review + [f"Not matched to Istat: {u}" for u in unmatched] + [f"No PEC: {n}" for n in no_pec]] or ["- none"]
+    lines += [f"- {x}" for x in review + [f"Istat join: {u}" for u in unmatched] + [f"No PEC: {n}" for n in no_pec]] or ["- none"]
     (OUT / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return len(no_pec)
 
