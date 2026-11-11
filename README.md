@@ -30,6 +30,12 @@ Used by [civic-evidence](https://github.com/civic-evidence/engine) and by any to
 | Italy | In progress |
 | Second and third EU country | Planned |
 
+## Use of generative AI
+
+In November 2026, before publication, a large language model coding assistant (Claude by Anthropic, through Claude Code) was used extensively in this repository to write the data pipeline, the schema, the validation script and the documentation. The data come only from the official sources listed in `sources.yml`. The maintainers are responsible for the result and review the changes.
+
+Rules for new contributions are in [CONTRIBUTING.md](CONTRIBUTING.md#generative-ai).
+
 ## License
 
 Code: [EUPL-1.2](LICENSE). Data: license of each source as declared in `sources.yml`, with the required attribution.
