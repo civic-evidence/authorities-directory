@@ -7,8 +7,19 @@ sources:
     publisher: "AgID"
     url: "https://www.indicepa.gov.it/ipa-dati/"
     content: "Public administrations, organisational units, certified email (PEC) addresses"
-    license: "TO VERIFY"
-    attribution: "TO VERIFY"
+    datasets: ["enti", "ou"]
+    license: "CC-BY-4.0"
+    license_checked: "2026-11-11 (CKAN package_show, license_id; checked again by the pipeline at each download)"
+    attribution: "Fonte: IndicePA, Agenzia per l'Italia Digitale (AgID), CC BY 4.0. Dati modificati."
+  - id: it-istat
+    country: IT
+    name: "Elenco dei comuni italiani"
+    publisher: "Istat"
+    url: "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/"
+    content: "Municipality codes, cadastral codes, provinces and regions"
+    license: "CC-BY-4.0"
+    license_checked: "2026-11-11 (https://www.istat.it/note-legali/)"
+    attribution: "Fonte: Istat, CC BY 4.0. Dati modificati."
   - id: eu-gisco-lau
     country: EU
     name: "Local Administrative Units (LAU)"
