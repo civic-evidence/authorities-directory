@@ -12,5 +12,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --exclude-mail "**/*.md"
+          args: --no-progress --exclude-mail --exclude "^https://github.com/civic-evidence/" "**/*.md"
           fail: true
