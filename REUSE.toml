@@ -1,0 +1,6 @@
+version = 1
+
+[[annotations]]
+path = [".github/**", ".editorconfig", ".gitignore", "**/*.md", ".env.example", "CITATION.cff", "REUSE.toml", "sources.yml", "schema/**", "docs/**", "data/.gitkeep"]
+SPDX-FileCopyrightText = "2026 Piantando S.r.l. Societa Benefit and contributors"
+SPDX-License-Identifier = "CC0-1.0"

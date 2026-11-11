@@ -1,0 +1,25 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and builds
+node_modules/
+vendor/
+dist/
+build/
+.venv/
+__pycache__/
+
+# Local data: never commit real reports or personal data
+data/private/
+uploads/
+*.sqlite
+*.db
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/

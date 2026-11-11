@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "authorities-directory"
+abstract: "Reproducible open directory of public authorities competent for environmental reports, with jurisdiction resolution from open administrative boundaries."
+authors:
+  - name: "Piantando S.r.l. Societa Benefit"
+license: EUPL-1.2
+repository-code: "https://github.com/civic-evidence/authorities-directory"

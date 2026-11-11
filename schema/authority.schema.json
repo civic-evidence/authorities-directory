@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/civic-evidence/authorities-directory/schema/authority.schema.json",
+  "title": "Competent authority",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "country",
+    "name",
+    "role",
+    "source"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable identifier: <country>-<source>-<source id>."
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "municipality",
+        "heritage",
+        "environmental-police",
+        "regional",
+        "other"
+      ]
+    },
+    "lau": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Eurostat LAU codes covered by this authority."
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "channel",
+          "address"
+        ],
+        "properties": {
+          "channel": {
+            "type": "string",
+            "enum": [
+              "pec",
+              "email",
+              "open311",
+              "web-form"
+            ]
+          },
+          "address": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "recordId",
+        "retrievedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Source id from sources.yml."
+        },
+        "recordId": {
+          "type": "string"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  }
+}

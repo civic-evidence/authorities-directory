@@ -1,0 +1,19 @@
+# Declared sources. Every dataset in data/ must be derived only from sources listed here.
+# license and attribution must be checked against the source terms before each release.
+sources:
+  - id: it-indicepa
+    country: IT
+    name: "Indice dei domicili digitali della Pubblica Amministrazione (IPA)"
+    publisher: "AgID"
+    url: "https://www.indicepa.gov.it/ipa-dati/"
+    content: "Public administrations, organisational units, certified email (PEC) addresses"
+    license: "TO VERIFY"
+    attribution: "TO VERIFY"
+  - id: eu-gisco-lau
+    country: EU
+    name: "Local Administrative Units (LAU)"
+    publisher: "Eurostat GISCO"
+    url: "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units"
+    content: "Boundaries of municipalities for jurisdiction resolution"
+    license: "TO VERIFY (Eurostat GISCO terms; administrative boundaries copyright EuroGeographics)"
+    attribution: "TO VERIFY"
