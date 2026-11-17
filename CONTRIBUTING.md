@@ -27,6 +27,12 @@ By contributing you agree that your contribution is licensed under the license o
 
 Run `reuse lint` before pushing.
 
+## Generative AI
+
+Past use of generative AI in this repository is described in the README.
+
+For work funded by NLnet (NGI Restack), and for every contribution from the start of that work, the [NLnet generative AI policy](https://nlnet.nl/foundation/policies/generativeAI/) applies: code, design, documentation and tests are written by people. Generative AI may be used only read-only (explaining code, review, finding defects, running tests) and this use is stated in the pull request.
+
 ## Reporting bugs
 
 Open an issue with the bug template. For security issues follow [SECURITY.md](SECURITY.md).

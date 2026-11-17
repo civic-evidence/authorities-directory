@@ -23,3 +23,6 @@ uploads/
 .DS_Store
 .idea/
 .vscode/
+
+# Downloaded source files (rebuild with pipeline/build_it.py --download)
+data/raw/
