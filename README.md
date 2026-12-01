@@ -1,10 +1,10 @@
 # authorities-directory
 
-Reproducible open directory of the **public authorities competent for environmental reports** (municipalities, heritage authorities, environmental police and others), with **jurisdiction resolution** from a GPS point using open administrative boundaries.
+Reproducible open directory of the **public authorities competent for environmental reports** (municipalities, heritage authorities, environmental police and others). **Jurisdiction resolution** from a GPS point using open administrative boundaries is planned.
 
 Used by [civic-evidence](https://github.com/civic-evidence/engine) and by any tool that needs to answer: *who must receive a report about this place?*
 
-> Status: **pre-release**. The current Italian directory (about 8,000 bodies) is being rebuilt from official open registries.
+> Status: **pre-release**. The Italian directory is built from official open registries: 7,886 municipalities and 45 heritage offices (see `data/it/report.md`).
 
 ## Principles
 
@@ -27,7 +27,7 @@ Used by [civic-evidence](https://github.com/civic-evidence/engine) and by any to
 
 | Country | Status |
 |---|---|
-| Italy | In progress |
+| Italy | Available (pre-release) |
 | Second and third EU country | Planned |
 
 ## Use of generative AI
