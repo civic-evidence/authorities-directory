@@ -9,7 +9,7 @@ Used by [civic-evidence](https://github.com/civic-evidence/engine) and by any to
 ## Principles
 
 1. **Only public sources.** Every record is derived from an official open registry; sources and licenses are listed in `sources.yml`.
-2. **Reproducible.** The pipeline rebuilds the dataset from scratch; releases are versioned and dated.
+2. **Reproducible.** The pipeline rebuilds the dataset from scratch; the retrieval date of the sources is in the build report (`data/it/report.md`). Versioned, dated releases are planned.
 3. **Traceable.** Every record keeps the identifier and retrieval date of its source.
 4. **No personal data.** Only institutional contact points.
 
@@ -20,7 +20,7 @@ Used by [civic-evidence](https://github.com/civic-evidence/engine) and by any to
 | `sources.yml` | Declared sources, licenses and attribution |
 | `schema/authority.schema.json` | Record schema |
 | `pipeline/` | Download, normalisation and build scripts |
-| `data/` | Generated datasets (published as release assets) |
+| `data/` | Generated datasets, committed in this repository |
 | `docs/` | Methodology and per-country notes |
 
 ## Countries
